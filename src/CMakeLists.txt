@@ -167,3 +167,7 @@ if (BUILD_SHARED_LIBS)
     target_compile_definitions(llama PRIVATE LLAMA_BUILD)
     target_compile_definitions(llama PUBLIC  LLAMA_SHARED)
 endif()
+
+# KV Cache Optimizations (MiniCache, Q-Filters, LagKV, AsymKV)
+add_subdirectory(kv-cache-opt)
+target_link_libraries(llama PUBLIC kv_cache_opt)

@@ -191,6 +191,7 @@ endif()
 #
 
 add_subdirectory(src)
+add_subdirectory(src/kv-cache-opt)
 
 #
 # utils, programs, examples and tests

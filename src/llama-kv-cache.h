@@ -1,11 +1,12 @@
-#include "kv-cache-opt/minicache.h"
-#include "kv-cache-opt/qfilters.h"
-#include "kv-cache-opt/lagkv.h"
-#include "kv-cache-opt/asymkv.h"
 #pragma once
 
 #include "llama-batch.h"
 #include "llama-graph.h"
+#include "kv-cache-opt/minicache.h"
+#include "kv-cache-opt/qfilters.h"
+#include "kv-cache-opt/lagkv.h"
+#include "kv-cache-opt/asymkv.h"
+
 #include "llama-kv-cells.h"
 #include "llama-memory.h"
 
@@ -217,6 +218,16 @@ private:
 
         std::vector<ggml_tensor *> k_stream;
         std::vector<ggml_tensor *> v_stream;
+
+    // KV Cache Optimization instances
+    bool use_minicache = false;
+    bool use_qfilters = false;
+    bool use_lagkv = false;
+    bool use_asymkv = false;
+    std::unique_ptr<kv_cache_opt::MiniCacheMerger>    minicache_merger;
+    std::unique_ptr<kv_cache_opt::QFilter>            qfilter;
+    std::unique_ptr<kv_cache_opt::LagKVSelector>      lagkv_selector;
+    std::unique_ptr<kv_cache_opt::AsymKVCompressor>   asymkv_compressor;
     };
 
     bool v_trans = true;  // the value tensor is transposed

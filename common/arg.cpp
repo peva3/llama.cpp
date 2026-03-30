@@ -2212,6 +2212,23 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
             params.use_mmap = value;
         }
     ).set_env("LLAMA_ARG_MMAP"));
+    
+    // KV Cache Optimizations
+    add_opt(common_arg( {"--minicache"}, "enable MiniCache",
+        [](common_params & params) { params.use_minicache = true; }
+    ).set_env("LLAMA_ARG_MINICACHE"));
+    
+    add_opt(common_arg( {"--qfilters"}, "enable Q-Filters",
+        [](common_params & params) { params.use_qfilters = true; }
+    ).set_env("LLAMA_ARG_QFILTERS"));
+    
+    add_opt(common_arg( {"--lagkv"}, "enable LagKV",
+        [](common_params & params) { params.use_lagkv = true; }
+    ).set_env("LLAMA_ARG_LAGKV"));
+    
+    add_opt(common_arg( {"--asymkv"}, "enable AsymKV",
+        [](common_params & params) { params.use_asymkv = true; }
+    ).set_env("LLAMA_ARG_ASYMKV"));
     add_opt(common_arg(
         {"-dio", "--direct-io"},
         {"-ndio", "--no-direct-io"},

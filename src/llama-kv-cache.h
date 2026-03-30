@@ -1,3 +1,7 @@
+#include "kv-cache-opt/minicache.h"
+#include "kv-cache-opt/qfilters.h"
+#include "kv-cache-opt/lagkv.h"
+#include "kv-cache-opt/asymkv.h"
 #pragma once
 
 #include "llama-batch.h"
